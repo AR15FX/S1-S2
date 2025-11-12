@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Temperaturas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+        }
+        
+        body {
+            background-color: #f7f6f3;
+            color: #37352f;
+            line-height: 1.5;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 400px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .header {
+            background-color: #2eaadc;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 20px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #37352f;
+        }
+        
+        .input-label i {
+            margin-right: 8px;
+            color: #2eaadc;
+        }
+        
+        .input-field {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #e1e1e1;
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: #f7f6f3;
+            transition: all 0.2s ease;
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: #2eaadc;
+            background-color: white;
+            box-shadow: 0 0 0 2px rgba(46, 170, 220, 0.2);
+        }
+        
+        .calculate-btn {
+            width: 100%;
+            padding: 14px;
+            background-color: #2eaadc;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .calculate-btn i {
+            margin-right: 8px;
+        }
+        
+        .calculate-btn:hover {
+            background-color: #1e8cb8;
+        }
+        
+        .calculate-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .results {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #f7f6f3;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .results.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        .results h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #37352f;
+            display: flex;
+            align-items: center;
+        }
+        
+        .results h3 i {
+            margin-right: 8px;
+            color: #2eaadc;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #e1e1e1;
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .result-label {
+            font-size: 14px;
+            color: #5a5a5a;
+        }
+        
+        .result-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2eaadc;
+        }
+        
+        .info-box {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fff8e6;
+            border-radius: 8px;
+            border-left: 4px solid #ffc145;
+        }
+        
+        .info-box p {
+            font-size: 13px;
+            color: #5a5a5a;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #9b9a97;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Calculadora de Temperaturas</h1>
+            <p>Ingresa los valores para calcular S2 y S3</p>
+        </div>
+        
+        <div class="content">
+            <div class="input-group">
+                <div class="input-label">
+                    <i class="fas fa-thermometer-full"></i>
+                    <span>Temperatura Máxima</span>
+                </div>
+                <input type="number" id="maxTemp" class="input-field" placeholder="Ej: 25.5" step="any">
+            </div>
+            
+            <div class="input-group">
+                <div class="input-label">
+                    <i class="fas fa-thermometer-empty"></i>
+                    <span>Temperatura Mínima</span>
+                </div>
+                <input type="number" id="minTemp" class="input-field" placeholder="Ej: 15.2" step="any">
+            </div>
+            
+            <button class="calculate-btn" onclick="calcular()">
+                <i class="fas fa-calculator"></i>
+                Calcular
+            </button>
+            
+            <div id="results" class="results">
+                <h3>
+                    <i class="fas fa-chart-line"></i>
+                    Resultados
+                </h3>
+                
+                <div class="result-item">
+                    <span class="result-label">S2</span>
+                    <span class="result-value" id="s2">0.0000</span>
+                </div>
+                
+                <div class="result-item">
+                    <span class="result-label">S3</span>
+                    <span class="result-value" id="s3">0.0000</span>
+                </div>
+            </div>
+            
+            <div class="info-box">
+                <p><strong>Fórmulas utilizadas:</strong></p>
+                <p>S2 = ((Tmax - Tmin) / (2000 - 0)) × 1000</p>
+                <p>S3 = Tmin - ((0 × S2) / 1000)</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Calculadora de Temperaturas &copy; 2023</p>
+    </div>
+
+    <script>
+        function calcular() {
+            // Obtener valores de entrada
+            const maxTemp = parseFloat(document.getElementById('maxTemp').value);
+            const minTemp = parseFloat(document.getElementById('minTemp').value);
+            
+            // Verificar que los valores sean válidos
+            if (isNaN(maxTemp) || isNaN(minTemp)) {
+                alert("Por favor, ingresa valores numéricos válidos para ambas temperaturas.");
+                return;
+            }
+            
+            // Valores constantes
+            const X2 = 2000;
+            const X1 = 0;
+            
+            // Realizar cálculos
+            const S2 = ((maxTemp - minTemp) / (X2 - X1)) * 1000;
+            const S3 = minTemp - ((0 * S2) / 1000);
+            
+            // Mostrar resultados
+            document.getElementById('s2').textContent = S2.toFixed(4);
+            document.getElementById('s3').textContent = S3.toFixed(4);
+            document.getElementById('results').classList.add('show');
+            
+            // Desplazar la vista hacia los resultados
+            document.getElementById('results').scrollIntoView({ 
+                behavior: 'smooth', 
+                block: 'center'
+            });
+        }
+        
+        // Permitir calcular con la tecla Enter
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter') {
+                calcular();
+            }
+        });
+    </script>
+</body>
+</html>
